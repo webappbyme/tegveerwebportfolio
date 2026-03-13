@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arshdeep Singh · portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fc;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      color: #1e2b37;
+      padding: 2rem 1.5rem;
+    }
+
+    /* fallback Inter via system fonts */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 40px -12px rgba(0,20,40,0.25);
+      overflow: hidden;
+      padding: 2.5rem 2rem;
+    }
+
+    /* typography */
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border-left: 6px solid #0f4c81;
+      padding-left: 1.2rem;
+      margin: 2.5rem 0 1.8rem 0;
+      color: #0b2b40;
+    }
+
+    h3 {
+      font-weight: 600;
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* about top section */
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+      background: #e9f0f9;
+      border-radius: 2rem;
+      padding: 2rem 2.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .profile-pic {
+      flex: 0 0 160px;
+    }
+
+    .profile-pic img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 12px 18px -8px rgba(0,40,70,0.2);
+    }
+
+    .bio {
+      flex: 1;
+    }
+
+    .bio p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin-top: 0.5rem;
+    }
+
+    .edu-tag {
+      display: inline-block;
+      background: #0f4c81;
+      color: white;
+      font-weight: 500;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      margin-right: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-badge {
+      background: #334e68;
+      color: white;
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* projects cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border-radius: 1.8rem;
+      box-shadow: 0 12px 24px -12px rgba(0,32,64,0.15);
+      overflow: hidden;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(15,76,129,0.1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 30px -12px #0f4c8130;
+    }
+
+    .video-placeholder {
+      background: #0b1f2b;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+      position: relative;
+    }
+
+    .video-placeholder video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-placeholder i {
+      font-size: 3rem;
+      color: #ffffffcc;
+      background: #00000040;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .project-info {
+      padding: 1.5rem 1.5rem 1.8rem;
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.8rem 0 0.8rem 0;
+    }
+
+    .tool-tag {
+      background: #e1ecf5;
+      color: #0f4c81;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.9rem;
+      border-radius: 30px;
+      letter-spacing: 0.01em;
+    }
+
+    .result-badge {
+      background: #dbf1e4;
+      color: #136b4c;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-block;
+      padding: 0.25rem 1rem;
+      border-radius: 30px;
+      margin-top: 0.7rem;
+    }
+
+    /* certificates grid */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2rem;
+    }
+
+    .cert-card {
+      background: #f8fafd;
+      border-radius: 1.5rem;
+      padding: 1.5rem 1.5rem 1.8rem;
+      border-left: 6px solid transparent;
+      border-image: none;
+      box-shadow: 0 6px 14px #e2ecf6;
+      transition: 0.2s;
+    }
+
+    .cert-card:nth-child(1) {
+      border-left-color: #DB4437; /* Google Ads red */
+    }
+    .cert-card:nth-child(2) {
+      border-left-color: #F9AB00; /* Analytics gold */
+    }
+    .cert-card:nth-child(3) {
+      border-left-color: #4285F4; /* AI blue */
+    }
+
+    .cert-card i {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      color: #1a3e5c;
+    }
+
+    .cert-id {
+      font-family: monospace;
+      background: #eef3f7;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      display: inline-block;
+      font-size: 0.8rem;
+      margin: 0.7rem 0 0.3rem;
+    }
+
+    .expiry {
+      font-size: 0.9rem;
+      color: #4a657b;
+    }
+
+    /* contact & social row */
+    .contact-social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem 3rem;
+      background: linear-gradient(145deg, #f0f6fd, #ffffff);
+      border-radius: 2rem;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0 1rem;
+      align-items: center;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .contact-item i {
+      width: 2rem;
+      color: #0f4c81;
+      font-size: 1.6rem;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: #0a2940;
+      color: white;
+      text-decoration: none;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1.2rem;
+      transition: 0.15s;
+      box-shadow: 0 6px 14px #0a294030;
+    }
+
+    .social-links a i {
+      font-size: 1.8rem;
+    }
+
+    .social-links a:hover {
+      background: #1f4b74;
+      transform: scale(1.02);
+    }
+
+    /* achievement line (work experience) */
+    .achievement-block {
+      background: #fbfdff;
+      border-radius: 1.5rem;
+      padding: 1.6rem 2rem;
+      border: 1px solid #dae6f2;
+      margin-top: 2rem;
+    }
+
+    .exp-item {
+      display: inline-block;
+      background: #e4ebf5;
+      border-radius: 40px;
+      padding: 0.4rem 1.6rem;
+      margin: 0.3rem 0.8rem 0.3rem 0;
+      font-weight: 500;
+    }
+
+    hr {
+      border: 1px solid #cbdbe9;
+      margin: 2rem 0 1rem;
+      opacity: 0.5;
+    }
+
+    .small-note {
+      color: #2e506e;
+    }
+
+    /* responsiveness */
+    @media (max-width: 650px) {
+      .container { padding: 1.5rem; }
+      h1 { font-size: 2rem; }
+      .about-grid { flex-direction: column; text-align: center; }
+      .contact-social { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Arshdeep Singh</h1>
+  <div class="about-grid">
+    <div class="profile-pic">
+      <img src="arshdeeppfp.jpeg" alt="Arshdeep Singh profile" onerror="this.src='https://via.placeholder.com/160x160?text=Arsh'">
+    </div>
+    <div class="bio">
+      <p><strong>📢 Advertising & Marketing Communication · Georgian College</strong> (Sep 2024 – Apr 2026)</p>
+      <p style="margin: 0.8rem 0 0.4rem;">Results-driven marketing student with hands-on experience in retail operations at <strong>Honda</strong> and <strong>Dollarama</strong>. Passionate about data-driven ads, AI-powered campaigns, and search marketing. Google certified in Search, Analytics & AI Performance Ads.</p>
+      <div style="margin-top: 1rem;">
+        <span class="edu-tag"><i class="fas fa-graduation-cap"></i> Georgian College 2024-26</span>
+        <span class="work-badge"><i class="fas fa-briefcase"></i> Honda · Dollarama</span>
+      </div>
+    </div>
+  </div>
+
+
+  <h2>📂 My work</h2>
+  <div class="projects-grid">
+    <!-- Project 1 -->
+    <div class="project-card">
+      <div class="video-placeholder">
+        <video controls>
+          <source src="arshproject1.mp4" type="video/mp4">
+          Your browser does not support the video tag. 
+          <i class="fas fa-play-circle"></i>
+        </video>
+      </div>
+      <div class="project-info">
+        <h3>Search campaign · Honda winter drive</h3>
+        <p class="small-note">Paid search strategy for seasonal service specials.</p>
+        <div class="tools">
+          <span class="tool-tag">Google Ads</span>
+          <span class="tool-tag">Keyword Planner</span>
+          <span class="tool-tag">GTM</span>
+        </div>
+        <div class="result-badge"><i class="fas fa-chart-line"></i> 34% CTR increase · 22% lower CPA</div>
+      </div>
+    </div>
+    <!-- Project 2 -->
+    <div class="project-card">
+      <div class="video-placeholder">
+        <video controls>
+          <source src="arshproject2.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+          <i class="fas fa-play-circle"></i>
+        </video>
+      </div>
+      <div class="project-info">
+        <h3>AI performance · Dollarama smart promo</h3>
+        <p class="small-note">Maximizing ROAS using AI-powered performance ads.</p>
+        <div class="tools">
+          <span class="tool-tag">AI Performance</span>
+          <span class="tool-tag">Analytics</span>
+          <span class="tool-tag">DV360</span>
+        </div>
+        <div class="result-badge"><i class="fas fa-chart-line"></i> 3.2x ROAS · 1.8M impressions</div>
+      </div>
+    </div>
+  </div>
+
+
+  <h2>📜 Certifications & achievements</h2>
+  <div class="certs-grid">
+    <!-- Google Ads Search Cert -->
+    <div class="cert-card">
+      <i class="fab fa-google" style="color:#DB4437;"></i>
+      <h3>Google Ads Search</h3>
+      <p><strong>Arshdeep Singh</strong><br>Issue: 4 Feb 2026 · Exp: 4 Feb 2027</p>
+      <span class="cert-id">ID 173621449</span>
+    </div>
+    <!-- Google Analytics Cert -->
+    <div class="cert-card">
+      <i class="fas fa-chart-bar" style="color:#F9AB00;"></i>
+      <h3>Google Analytics</h3>
+      <p><strong>Arshdeep Singh</strong><br>Issue: 10 Apr 2025 · Exp: 10 Apr 2026</p>
+      <span class="cert-id">ID 139667097</span>
+    </div>
+    <!-- AI-Powered Performance Ads -->
+    <div class="cert-card">
+      <i class="fas fa-robot" style="color:#4285F4;"></i>
+      <h3>AI-Powered Performance</h3>
+      <p><strong>Arshdeep Singh</strong><br>Issue: 4 Mar 2026 · Exp: 4 Mar 2027</p>
+      <span class="cert-id">ID 176126264</span>
+    </div>
+  </div>
+
+  <div class="achievement-block">
+    <i class="fas fa-trophy" style="color:#0f4c81; font-size: 1.8rem; margin-right: 1rem; vertical-align: middle;"></i>
+    <span style="font-weight: 600; font-size: 1.3rem;">Hands-on achievement</span>
+    <div style="margin-top: 1rem;">
+      <span class="exp-item"><i class="fas fa-certificate"></i> Google certified (3x)</span>
+      <span class="exp-item"><i class="fas fa-store"></i> Dollarama · team lead keyholder</span>
+      <span class="exp-item"><i class="fas fa-car"></i> Honda · customer service excellence</span>
+      <span class="exp-item"><i class="fas fa-bullhorn"></i> Sep2024–Apr2026 · Georgian College</span>
+    </div>
+  </div>
+
+  <div class="contact-social">
+    <div class="contact-details">
+      <div class="contact-item"><i class="fas fa-user"></i> Arshdeep Singh</div>
+      <div class="contact-item"><i class="fas fa-envelope"></i> Arsmaholi13@gmail.com</div>
+      <div class="contact-item"><i class="fas fa-phone-alt"></i> 905-904-9613</div>
+      <div class="contact-item"><i class="fas fa-map-pin"></i> Barrie, Ontario (no address)</div>
+    </div>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/arshdeep-singh-6622293b7" target="_blank">
+        <i class="fab fa-linkedin"></i> LinkedIn profile
+      </a>
+    </div>
+  </div>
+
+  <hr>
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; color: #3d5e7a; font-size: 0.95rem;">
+    <span><i class="far fa-calendar-alt"></i> Advertising & Marketing communication · Georgian (2024–2026)</span>
+    <span>📍 Barrie, Ontario</span>
+  </div>
+  <p style="margin-top: 1.2rem; font-size: 0.9rem; color: #4f6d8a;"><i class="far fa-file-image"></i> certificate images: arshadssearchcert.jpeg / arshanalyticscert.jpeg / arshgoogleadscert.jpeg – details transcribed.</p>
+</div>
+</body>
+</html>
